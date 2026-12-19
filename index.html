@@ -1,82 +1,21 @@
 <!DOCTYPE html>
-<html lang="ur">
-<head>
-<meta charset="UTF-8">
+<html lang="ur"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mubarak Ho</title>
 <meta name="theme-color" content="#0b2224">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="locked">
-<canvas id="sky" aria-hidden="true"></canvas>
-
-<section id="gate">
-  <button id="lantern" aria-label="Fanoos roshan karein">
-    <svg viewBox="0 0 120 220" width="150" aria-hidden="true">
-      <line x1="60" y1="0" x2="60" y2="34" stroke="#d4a64a" stroke-width="2"/>
-      <circle cx="60" cy="38" r="6" fill="none" stroke="#d4a64a" stroke-width="2"/>
-      <path d="M40 54 Q60 40 80 54 L84 66 H36 Z" fill="#d4a64a"/>
-      <path d="M36 66 H84 Q104 110 84 150 H36 Q16 110 36 66 Z" class="glass" fill="#14383a" stroke="#d4a64a" stroke-width="3"/>
-      <path d="M60 66 V150 M36 108 H84" stroke="#d4a64a" stroke-width="1.5" opacity=".6"/>
-      <ellipse class="flame" cx="60" cy="112" rx="9" ry="16" fill="#ffd978" opacity="0"/>
-      <path d="M36 150 H84 L76 164 H44 Z" fill="#d4a64a"/>
-      <circle cx="60" cy="176" r="5" fill="#d4a64a"/>
-      <path d="M60 181 L54 206 M60 181 L66 206" stroke="#d4a64a" stroke-width="2"/>
-    </svg>
-  </button>
-  <p class="gate-text">Ek khaas khabar hai. Fanoos ko chhoo kar roshan karo</p>
-</section>
-
-<main id="site" hidden>
-  <header class="hero">
-    <p class="calli" lang="ur">مبارک ہو</p>
-    <h1 id="heroName"></h1>
-    <p class="sub">Alima ban'ne ki dil se bahut bahut mubarak.</p>
-  </header>
-
-  <section class="sanad">
-    <div class="cert" id="cert">
-      <p class="cert-top" lang="ur">بسم اللہ الرحمن الرحیم</p>
-      <h2>Sanad-e-Mubarak</h2>
-      <p>Ye tasdeeq ki jati hai ki</p>
-      <p class="cert-name" id="certName"></p>
-      <p>ne raaton ki neend, dino ki mehnat aur sabr ke saath ilm ka safar mukammal kiya, aur poore khandan ko fakhar ka mauqa diya.</p>
-      <div class="seal" id="seal" aria-hidden="true"><span lang="ur">مبارک</span></div>
-    </div>
-  </section>
-
-  <section class="reasons">
-    <h2>Hamein fakhar kyun hai</h2>
-    <div id="reasons"></div>
-  </section>
-
-  <section class="hadith">
-    <div id="hadith"></div>
-  </section>
-
-  <section class="letter">
-    <h2>Ek chhota sa khat</h2>
-    <div class="paper" id="letter"></div>
-  </section>
-
-  <section class="dua" id="duas"></section>
-
-  <section class="future">
-    <h2>Aane wale kal ke liye</h2>
-    <ul id="future"></ul>
-  </section>
-
-  <section class="closing">
-    <svg viewBox="0 0 100 100" width="90" aria-hidden="true"><path d="M62 12a38 38 0 1 0 0 76 30 30 0 1 1 0-76z" fill="#d4a64a"/><path d="M78 30l3.2 7.8 8.3.7-6.3 5.5 1.9 8.2-7.1-4.4-7.1 4.4 1.9-8.2-6.3-5.5 8.3-.7z" fill="#f0d28a"/></svg>
-    <p class="calli small" lang="ur">جزاک اللہ خیر</p>
-    <p id="closingText"></p>
-  </section>
-
-  <footer><span id="from"></span></footer>
+<link rel="stylesheet" href="style.css"><title>Mubarak Ho</title></head>
+<body data-page="home">
+<main class="home">
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="write" viewBox="0 0 400 170" role="img" aria-label="Mubarak ho">
+    <text x="200" y="120" text-anchor="middle" class="wt" lang="ur">مبارک ہو</text>
+  </svg>
+  <h1 id="heroName" class="name"></h1>
+  <p class="sub" id="heroSub"></p>
+  <a class="btn gold go" href="safar.html">Safar dekho</a>
 </main>
-<script src="script.js"></script>
-</body>
-</html>
+<script src="content.js"></script>
+<script src="shared.js"></script>
+</body></html>
