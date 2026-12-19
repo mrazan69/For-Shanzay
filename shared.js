@@ -57,6 +57,12 @@ nav.innerHTML = [['index.html','Shuru'],['safar.html','Safar'],['khat.html','Kha
 document.body.append(nav);
 document.title = `${CONFIG.herName}, Mubarak Ho`;
 
+/* ---------- Illustrations ---------- */
+if(['home','khat','dua'].includes(page)){
+  document.body.insertAdjacentHTML('beforeend', ART.lantern('l1') + ART.lantern('l2'));
+}
+if(page === 'home') document.body.insertAdjacentHTML('beforeend', `<div class="skyline on">${ART.mosque}</div>`);
+
 /* ---------- Home ---------- */
 if(page === 'home'){
   $('#heroName').textContent = CONFIG.herName;
@@ -67,6 +73,7 @@ if(page === 'home'){
 if(page === 'safar'){
   const path = $('#route'), lit = $('#lit'), diya = $('#diya'), wrap = $('#trail'), len = path.getTotalLength();
   lit.style.strokeDasharray = len; lit.style.strokeDashoffset = len;
+  $('#trail').insertAdjacentHTML('afterend', ART.scene());
   const pts = [[90,200,'r'],[270,520,'l'],[90,840,'r'],[270,1160,'l']];
   const stops = CONFIG.stages.map(([t, d], i) => {
     const [x, y, side] = pts[i];
@@ -87,6 +94,7 @@ if(page === 'safar'){
     lit.style.strokeDashoffset = len - l;
     stops.forEach(s => { const on = l >= s.at - 8; s.el.classList.toggle('on', on); s.c.classList.toggle('on', on); });
     $('#next').classList.toggle('on', prog > .96);
+    $('#scene').classList.toggle('on', prog > .93);
   }
   addEventListener('scroll', update, {passive:true}); addEventListener('resize', update); update();
 }
@@ -111,6 +119,7 @@ if(page === 'dua'){
     $('#familySec').hidden = false;
     $('#family').innerHTML = CONFIG.family.map(([n, m]) => `<div class="fam"><b>${n}</b>${m}</div>`).join('');
   }
+  $('#closing').insertAdjacentHTML('afterbegin', ART.scene());
   $('#closingText').textContent = CONFIG.closing;
   $('#from').textContent = `${CONFIG.fromName} ki taraf se`;
   const lantern = `<svg viewBox="0 0 120 220"><path d="M40 54Q60 40 80 54L84 66H36Z" fill="#d4a64a"/><path d="M36 66H84Q104 110 84 150H36Q16 110 36 66Z" fill="#7a5a17" stroke="#d4a64a" stroke-width="5"/><ellipse cx="60" cy="112" rx="9" ry="16" fill="#ffd978"/><path d="M36 150H84L76 164H44Z" fill="#d4a64a"/></svg>`;
@@ -122,6 +131,6 @@ if(page === 'dua'){
       const n = e.target.querySelectorAll('.w').length;
       setTimeout(() => e.target.querySelector('.mean').classList.add('on'), n * 280 + 300);
     } else { e.target.classList.add('on'); burst(innerWidth/2, innerHeight*.6, 90); }
-  }), {threshold:.6});
+  }), {threshold:.4});
   document.querySelectorAll('.duaitem, #closing').forEach(el => io.observe(el));
 }
