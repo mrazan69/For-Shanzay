@@ -27,6 +27,7 @@
 </main>
 <script src="content.js"></script>
 <script src="shared.js"></script>
+<script src="qr-image.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
 <script>
 (function(){
@@ -40,7 +41,7 @@
 
   const opts = size => ({
     width: size, height: size, type: 'canvas', data: url, margin: Math.round(size*.03),
-    image: 'images/graduate.png',
+    image: QR_IMG,
     qrOptions: { errorCorrectionLevel: 'H' },
     imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 2, crossOrigin: 'anonymous' },
     backgroundOptions: { color: '#fffaf0' },
@@ -49,7 +50,11 @@
     cornersSquareOptions: { type: 'extra-rounded', color: '#9a6a0d' },
     cornersDotOptions: { type: 'square', color: '#111111' }
   });
-  new QRCodeStyling(opts(320)).append($('#qrbox'));
+  /* Pehle check karo ke picture load hoti hai, warna bina picture ke bhi QR zaroor dikhe */
+  const probe = new Image();
+  probe.onload = () => new QRCodeStyling(opts(320)).append($('#qrbox'));
+  probe.onerror = () => { const o = opts(320); delete o.image; new QRCodeStyling(o).append($('#qrbox')); };
+  probe.src = QR_IMG;
 
   function star(g, x, y, r){ g.beginPath(); for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; g.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } g.closePath(); g.fill(); }
   function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
