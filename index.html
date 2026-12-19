@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alima Baji, Mubarak Ho</title>
+<meta name="theme-color" content="#0b2224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<section id="gate" aria-label="Fanoos">
+  <button id="lantern" aria-label="Fanoos roshan karein">
+    <svg viewBox="0 0 120 220" width="150" aria-hidden="true">
+      <line x1="60" y1="0" x2="60" y2="34" stroke="#d4a64a" stroke-width="2"/>
+      <circle cx="60" cy="38" r="6" fill="none" stroke="#d4a64a" stroke-width="2"/>
+      <path d="M40 54 Q60 40 80 54 L84 66 H36 Z" fill="#d4a64a"/>
+      <path d="M36 66 H84 Q104 110 84 150 H36 Q16 110 36 66 Z" class="glass" fill="#14383a" stroke="#d4a64a" stroke-width="3"/>
+      <path d="M60 66 V150 M36 108 H84" stroke="#d4a64a" stroke-width="1.5" opacity=".6"/>
+      <ellipse class="flame" cx="60" cy="112" rx="9" ry="16" fill="#ffd978" opacity="0"/>
+      <path d="M36 150 H84 L76 164 H44 Z" fill="#d4a64a"/>
+      <circle cx="60" cy="176" r="5" fill="#d4a64a"/>
+      <path d="M60 181 L54 206 M60 181 L66 206" stroke="#d4a64a" stroke-width="2"/>
+    </svg>
+  </button>
+  <p class="gate-text">Is fanoos ko chhoo kar roshan karein</p>
+</section>
+
+<main id="site" hidden>
+  <header class="hero">
+    <p class="calli" lang="ur">مبارک ہو</p>
+    <h1>Alima Baji, Alima ban'ne ki<br>dher saari mubarak</h1>
+    <p class="sub">Ilm ka ye safar mubarak ho. Aapki mehnat ne aaj roshni ban kar sab ke ghar roshan kiye hain.</p>
+  </header>
+
+  <section class="letter">
+    <h2>Aapke naam ek khat</h2>
+    <div class="paper" id="letter"></div>
+  </section>
+
+  <section class="dua">
+    <p class="ayah" lang="ar" dir="rtl" id="duaArabic"></p>
+    <p class="meaning" id="duaMeaning"></p>
+    <button id="moreDua" class="btn">Ek aur dua</button>
+  </section>
+
+  <section class="wishes">
+    <h2>Dil se nikli dua'en</h2>
+    <ul id="wishList"></ul>
+  </section>
+
+  <section class="finale">
+    <button id="surprise" class="btn gold">Mubarak ka tohfa kholein</button>
+    <p id="surpriseText" hidden></p>
+  </section>
+
+  <footer><span id="from"></span></footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
