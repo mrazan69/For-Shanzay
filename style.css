@@ -108,8 +108,8 @@ section{padding-top:2rem}
 .scene.on .grad,.closing.on .scene .grad{opacity:1;transform:translateX(-50%);animation:bob 4.5s ease-in-out 1.3s infinite}
 @keyframes bob{50%{transform:translateX(-50%) translateY(-7px)}}
 /* Signature */
-.sig{position:fixed;right:.8rem;bottom:calc(3.6rem + env(safe-area-inset-bottom));z-index:60;pointer-events:none;padding:.05rem .6rem .05rem .8rem;background:rgba(11,34,36,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(212,166,74,.35);border-radius:999px;transform:rotate(-3deg)}
-.sig svg{width:112px;display:block;overflow:visible}
+.sig{position:fixed;right:.9rem;bottom:calc(3.3rem + env(safe-area-inset-bottom));z-index:60;pointer-events:none;transform:rotate(-3deg);opacity:.9}
+.sig svg{width:68px;display:block;overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
 .sigt{font-family:'Caveat','Segoe Script','Brush Script MT',cursive;font-weight:700;font-size:40px;fill:var(--gold-soft);stroke:none}
 .hrt{fill:var(--rose);transform-box:fill-box;transform-origin:center;animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{50%{scale:1.3}}
