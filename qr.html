@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ur"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>QR Code</title></head>
+<body data-page="qr">
+<main>
+  <div class="qrcard" id="card">
+    <span class="calli" lang="ur">مبارک ہو</span>
+    <h1>Camera kholo aur scan karo</h1>
+    <div id="qrbox"></div>
+    <p class="tiny" id="urlText"></p>
+  </div>
+  <div class="qrbtns">
+    <button class="btn gold" id="dl">QR image save karo</button>
+    <button class="btn" id="pr">Print karo</button>
+  </div>
+</main>
+<script src="content.js"></script>
+<script src="shared.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+<script>
+(function(){
+  const url = new URL('index.html', location.href).href;
+  $('#urlText').textContent = url;
+  if(location.protocol === 'file:'){
+    $('#urlText').classList.add('warn');
+    $('#urlText').textContent = 'Ye QR sirf tab kaam karega jab site GitHub par publish ho jaye. Published link par ye page kholo.';
+  }
+  if(!window.QRCodeStyling){ $('#qrbox').textContent = 'QR load nahi hua. Internet check karo aur page dobara kholo.'; return; }
+  const qr = new QRCodeStyling({
+    width: 280, height: 280, type: 'canvas', data: url, margin: 8,
+    qrOptions: { errorCorrectionLevel: 'H' },
+    backgroundOptions: { color: '#f7efdb' },
+    dotsOptions: { color: '#0f4a46', type: 'dots' },
+    cornersSquareOptions: { color: '#8a6414', type: 'extra-rounded' },
+    cornersDotOptions: { color: '#0f4a46', type: 'dot' }
+  });
+  qr.append($('#qrbox'));
+  $('#dl').onclick = () => qr.download({ name: 'shanzay-mubarak-qr', extension: 'png' });
+  $('#pr').onclick = () => window.print();
+})();
+</script>
+</body></html>
