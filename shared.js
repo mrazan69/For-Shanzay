@@ -59,8 +59,6 @@ document.title = `${CONFIG.herName}, Mubarak Ho`;
 
 /* ---------- Signature: "Your CP", written in by hand ---------- */
 if(page !== 'qr'){
-  const f = document.createElement('link'); f.rel = 'stylesheet';
-  f.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap'; document.head.append(f);
   document.body.insertAdjacentHTML('beforeend', `<div class="sig" aria-label="Your CP"><svg viewBox="0 0 150 54" aria-hidden="true"><text x="4" y="40" class="sigt">Your CP</text><path class="hrt" transform="translate(130 6)" d="M0 4C0-1 6-1 7 4 8-1 14-1 14 4 14 9 7 13 7 13S0 9 0 4z"/></svg></div>`);
 }
 
