@@ -59,7 +59,14 @@ document.title = `${CONFIG.herName}, Mubarak Ho`;
 
 /* ---------- Signature: "Your CP", written in by hand ---------- */
 if(page !== 'qr'){
-  document.body.insertAdjacentHTML('beforeend', `<div class="sig" aria-label="Your CP"><svg viewBox="0 0 150 54" aria-hidden="true"><text x="4" y="40" class="sigt">Your CP</text><path class="hrt" transform="translate(130 6)" d="M0 4C0-1 6-1 7 4 8-1 14-1 14 4 14 9 7 13 7 13S0 9 0 4z"/></svg></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="sig" aria-label="Your CP"><svg viewBox="0 0 124 50" aria-hidden="true">
+<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#f0d28a"/><stop offset=".5" stop-color="#d4a64a"/><stop offset="1" stop-color="#fbe9b4"/><animate attributeName="x1" values="-1;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="x2" values="0;2" dur="3.2s" repeatCount="indefinite"/></linearGradient></defs>
+<text x="2" y="27" class="sy">Your</text>
+<text x="42" y="36" class="sc" fill="url(#sg) #d4a64a">CP</text>
+<path class="sw" d="M3 43C32 49 72 48 100 39"/>
+<path class="hrt" transform="translate(101 31) scale(.75)" d="M0 4C0-1 6-1 7 4 8-1 14-1 14 4 14 9 7 13 7 13S0 9 0 4z"/>
+<path class="spk" d="M113 6l1.8 4.2 4.2 1.8-4.2 1.8L113 18l-1.8-4.2L107 12l4.2-1.8z"/>
+</svg></div>`);
 }
 
 /* ---------- Illustrations ---------- */
