@@ -2,7 +2,7 @@
 const GATE = {
   password: 'Crimepartner',            // chote ya bare harf chalein, spelling sahi honi chahiye
   hint: 'Full form of CP?',
-  opensAt: '2026-12-22T11:27:00',      // phone ke apne waqt ke hisab se
+  opensAt: '2026-12-27T00:00:00',      // phone ke apne waqt ke hisab se
 };
 /* =========================== */
 (function(){
@@ -29,6 +29,19 @@ const GATE = {
 .pw .code{font:700 1.6rem 'Amiri',serif;padding:.4rem 1rem;border:2px dashed #d4a64a;border-radius:10px;text-shadow:0 0 14px #ffd978}
 .pw input{font:inherit;font-size:1.2rem;text-align:center;padding:.5rem;border-radius:10px;border:2px solid #d4a64a;background:#0b2224;color:#f0d28a;width:220px}
 .pw .btn{margin:0}`;
+  css.textContent += `.lock.break .sh{animation:shup 1s forwards}.lock.break .bd{animation:bdfall 1s .1s forwards}
+@keyframes shup{to{transform:translateY(-70vh) rotate(260deg);opacity:0}}@keyframes bdfall{to{transform:translateY(90vh) rotateZ(40deg) rotateX(120deg);opacity:0}}
+.fin{position:fixed;inset:0;z-index:310;background:#041213;display:flex;align-items:center;justify-content:center;perspective:1100px;overflow:hidden;transition:opacity 1.3s}
+.fin.end{opacity:0;pointer-events:none}
+.fin .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffd97866,transparent 55%);opacity:0;transition:opacity 1.5s}.fin.open .glow{opacity:1}
+.fin .nm{position:relative;font:700 clamp(2.4rem,11vw,5rem)/1.2 'Aref Ruqaa',serif;color:#f0d28a;text-align:center;text-shadow:0 2px 0 #a57c2c,0 5px 0 #6d4f1a,0 12px 24px #000,0 0 40px #ffd978;transform:scale(.3);opacity:0;transition:transform 2s .5s,opacity 1.5s .5s}
+.fin.open .nm{transform:scale(1);opacity:1}.fin .nm small{display:block;font-size:.35em;color:#fff4cf}
+.fin .dl,.fin .dr{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(#14484a,#0b2224);border:4px solid #d4a64a;transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.fin .dl{left:0;transform-origin:left;border-right-width:2px}.fin .dr{right:0;transform-origin:right;border-left-width:2px}
+.fin.open .dl{transform:rotateY(-105deg)}.fin.open .dr{transform:rotateY(105deg)}
+.rain{position:fixed;top:-60px;z-index:320;width:22px;height:30px;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff4cf,#ffb84a 60%,#a85a18);box-shadow:0 0 18px 6px #ffd97888;pointer-events:none;animation:rn linear forwards}
+@keyframes rn{to{transform:translate(30px,115vh) rotate(25deg)}}
+`;
   document.head.append(css);
 
   const g = document.createElement('div'); g.className = 'gate';
@@ -60,9 +73,22 @@ const GATE = {
   function open(){
     if ($('gi').value.trim().toLowerCase() !== GATE.password.toLowerCase()) { lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake'); $('gi').value = ''; $('gi').placeholder = 'Dobara koshish karein'; return; }
     try { localStorage.setItem('gate-open', '1'); } catch(e){}
-    lock.classList.add('free'); if (window.burst) burst(innerWidth/2, innerHeight/2, 200);
-    setTimeout(() => g.classList.add('out'), 900);
-    setTimeout(() => { g.remove(); document.body.style.overflow = ''; }, 2000);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, B = (n = 120) => window.burst && burst(innerWidth/2, innerHeight/2, n);
+    if (calm) { g.remove(); document.body.style.overflow = ''; return; }
+    const T = (fn, ms) => setTimeout(fn, ms);
+    // 1. taala toot'ta hai
+    lock.classList.add('break'); g.querySelectorAll('.pw,h1').forEach(e => e.style.opacity = 0); B(160);
+    // 2. darwaze, 4. naam
+    const nm = 'Alima ' + (typeof CONFIG !== 'undefined' ? CONFIG.herName : 'Shanzay');
+    const f = document.createElement('div'); f.className = 'fin';
+    f.innerHTML = `<div class="glow"></div><div class="nm"><small>Mubarak ho</small>${nm}</div><div class="dl"></div><div class="dr"></div>`;
+    T(() => { document.body.append(f); }, 900);
+    T(() => g.remove(), 1400);
+    T(() => { f.classList.add('open'); B(200); }, 1600);
+    // 5. fanoos ki baarish (thori si)
+    T(() => { for (let i = 0; i < 14; i++) { const l = document.createElement('i'); l.className = 'rain'; l.style.cssText = `left:${Math.random()*94}vw;animation-duration:${4+Math.random()*3}s;animation-delay:${Math.random()*1.5}s;scale:${.6+Math.random()*.7}`; document.body.append(l); T(() => l.remove(), 9000); } }, 1800);
+    T(() => { f.classList.add('end'); document.body.style.overflow = ''; }, 4600);
+    T(() => f.remove(), 6000);
   }
   $('gb').onclick = open; $('gi').onkeydown = e => { if (e.key === 'Enter') open(); };
   tick();
