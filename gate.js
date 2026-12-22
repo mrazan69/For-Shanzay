@@ -1,0 +1,69 @@
+/* ====== Yahan badlein ====== */
+const GATE = {
+  password: 'Crimepartner',            // chote ya bare harf chalein, spelling sahi honi chahiye
+  hint: 'Full form of CP?',
+  opensAt: '2026-12-27T00:00:00',      // phone ke apne waqt ke hisab se
+};
+/* =========================== */
+(function(){
+  const q = location.search, T = new Date(GATE.opensAt).getTime();
+  let done = false; try { done = localStorage.getItem('gate-open') === '1'; } catch(e){}
+  if (done || q.includes('nogate')) return;
+
+  const css = document.createElement('style');
+  css.textContent = `.gate{position:fixed;inset:0;z-index:300;background:radial-gradient(#0f3335,#041213);color:#f0d28a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;text-align:center;perspective:900px;padding:1rem;transition:opacity 1s,transform 1s}
+.gate.out{opacity:0;transform:scale(1.4);pointer-events:none}
+.lock{position:relative;width:110px;height:150px;transform-style:preserve-3d;animation:lk 7s ease-in-out infinite}
+.lock .sh{position:absolute;left:25px;top:0;width:60px;height:70px;border:12px solid #d4a64a;border-bottom:0;border-radius:40px 40px 0 0;transition:transform .8s}
+.lock .bd{position:absolute;left:0;bottom:0;width:110px;height:90px;border-radius:14px;background:linear-gradient(135deg,#f0d28a,#b8892f);box-shadow:6px 8px 0 #7d5c1e,0 0 40px #d4a64a66}
+.lock .bd:after{content:'';position:absolute;left:47px;top:26px;width:16px;height:30px;border-radius:8px;background:#5a3f12}
+.lock.shake{animation:sk .5s}.lock.free .sh{transform:translateY(-22px) rotateY(180deg)}
+@keyframes lk{50%{transform:rotateY(35deg) rotateX(8deg)}0%,100%{transform:rotateY(-35deg) rotateX(8deg)}}
+@keyframes sk{25%{transform:rotateZ(-12deg)}75%{transform:rotateZ(12deg)}}
+.gate h1{font:2rem 'Aref Ruqaa',serif;margin:0}.gate p{margin:0;opacity:.85}
+.cd{display:flex;gap:.6rem}.cd div{min-width:62px;padding:.5rem .2rem;background:#0b2224;border:1px solid #d4a64a;border-radius:10px;box-shadow:0 5px 0 #7d5c1e}
+.cd b{display:block;font-size:1.7rem}.cd small{font-size:.7rem;opacity:.8}
+.sabr{display:none;font:1.8rem 'Aref Ruqaa',serif;padding:1rem;animation:pop .8s}@keyframes pop{from{transform:scale(.2) rotateX(90deg);opacity:0}}
+.gate.rev .sabr{display:block}.gate.rev.ask .sabr{display:none}.gate.rev .lock{display:block}.gate.rev h1{display:none}
+.pw{display:none;flex-direction:column;align-items:center;gap:.8rem}.gate.ask .pw{display:flex}.gate.rev .cd,.gate.rev .wait{display:none}.gate.ask h1{display:block}
+.pw .code{font:700 1.6rem 'Amiri',serif;padding:.4rem 1rem;border:2px dashed #d4a64a;border-radius:10px;text-shadow:0 0 14px #ffd978}
+.pw input{font:inherit;font-size:1.2rem;text-align:center;padding:.5rem;border-radius:10px;border:2px solid #d4a64a;background:#0b2224;color:#f0d28a;width:220px}
+.pw .btn{margin:0}`;
+  document.head.append(css);
+
+  const g = document.createElement('div'); g.className = 'gate';
+  g.innerHTML = `<div class="lock"><div class="sh"></div><div class="bd"></div></div>
+<h1>Kuch khaas aap ka intezar kar raha hai</h1>
+<p class="wait">Jab ginti khatam hogi, tab raaz khulega</p>
+<div class="cd"><div><b id="gd">0</b><small>din</small></div><div><b id="gh">0</b><small>ghante</small></div><div><b id="gm">0</b><small>minute</small></div><div><b id="gs">0</b><small>second</small></div></div>
+<div class="sabr" id="gz">Abhi sabr kro jaldi kis baat ki ha 🙈</div>
+<div class="pw"><p>Hint:</p><div class="code" id="gc"></div><input id="gi" placeholder="Password yahan likhein" autocomplete="off"><button type="button" class="btn gold" id="gb">Taala kholo</button></div>`;
+  document.body.append(g); document.body.style.overflow = 'hidden';
+  const $ = id => g.querySelector('#' + id), lock = g.querySelector('.lock');
+  g.querySelector('.lock').onclick = () => { if (!g.classList.contains('rev')) { lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake'); } };
+
+  let shown = false;
+  function tick(){
+    let ms = T - Date.now(); if (q.includes('gatetest')) ms = 0;
+    if (ms <= 0) { reveal(); return; }
+    const s = Math.floor(ms/1000);
+    $('gd').textContent = Math.floor(s/86400); $('gh').textContent = Math.floor(s%86400/3600);
+    $('gm').textContent = Math.floor(s%3600/60); $('gs').textContent = s%60;
+    setTimeout(tick, 250);
+  }
+  function reveal(){
+    if (shown) return; shown = true; g.classList.add('rev');
+    $('gc').textContent = GATE.hint;
+    setTimeout(() => g.classList.add('ask'), 3200);
+    if (window.burst) burst(innerWidth/2, innerHeight/2, 150);
+  }
+  function open(){
+    if ($('gi').value.trim().toLowerCase() !== GATE.password.toLowerCase()) { lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake'); $('gi').value = ''; $('gi').placeholder = 'Dobara koshish karein'; return; }
+    try { localStorage.setItem('gate-open', '1'); } catch(e){}
+    lock.classList.add('free'); if (window.burst) burst(innerWidth/2, innerHeight/2, 200);
+    setTimeout(() => g.classList.add('out'), 900);
+    setTimeout(() => { g.remove(); document.body.style.overflow = ''; }, 2000);
+  }
+  $('gb').onclick = open; $('gi').onkeydown = e => { if (e.key === 'Enter') open(); };
+  tick();
+})();
