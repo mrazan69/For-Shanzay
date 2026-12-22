@@ -1,7 +1,7 @@
 /* ====== Sab kuch yahan se badalta hai ====== */
 const CONFIG = {
   herName: "Shanzay",
-  fromName: "Tumhara cousin",
+  fromName: "Tumhara cousin AZAN",
   heroSub: "Alima ban'ne par dil se mubarak ho, dost.",
 
   /* Safar wale page ke 4 padaav */
