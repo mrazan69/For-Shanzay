@@ -1,4 +1,4 @@
-/* Kamaan neeche kheencho aur chhodo: teer fanoos par lagta hai, aur site sitaron ki baarish mein khulti hai */
+/* Link khulte hi: 1 second baad teer apne aap nikal kar fanoos par lagta hai, aur site sitaron ki baarish mein khulti hai */
 (function(){
   if(page !== 'home') return;
   const body = document.body, KEY = 'introDone3';
@@ -9,24 +9,23 @@
 
   try{
     const el = document.createElement('div'); el.id = 'intro';
-    el.innerHTML = '<div class="i-bg"></div><canvas id="iCv"></canvas><p class="i-top">tumhare liye, ek chhoti si roshni</p><p class="i-hint">KHEENCHO AUR CHHODO</p><button class="i-skip" type="button">chhodo</button>';
+    el.innerHTML = '<div class="i-bg"></div><canvas id="iCv"></canvas><p class="i-top">tumhare liye, ek chhoti si roshni</p><button class="i-skip" type="button">chhodo</button>';
     body.append(el);
     const cv = el.querySelector('#iCv'), g = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
     const COLS = ['#fff4cf','#ffd978','#f0d28a','#d4a64a'];
     const CAP = new Path2D('M18 62Q30 50 42 62L45 70H15Z'), BODY = new Path2D('M15 70H45Q58 98 45 124H15Q2 98 15 70Z'), BASE = new Path2D('M15 124H45L40 134H20Z');
 
     let W, H, k, bx, by, pivotX, L, sc, stars = [];
-    let state = 'aim', tRain = 0, fly = null, sparks = [], parts = [], flashA = 0;
-    let pull = 0, drag = false, y0 = 0, hinting = true;
-    let last = performance.now();
-    const RAIN_FOR = 4.6;
+    let state = 'wait', tRain = 0, fly = null, sparks = [], parts = [], flashA = 0;
+    const start = performance.now(); let last = start;
+    const PULL_AT = 350, RELEASE_AT = 1150, PULL_MAX = 85, RAIN_FOR = 4.6;
 
     function layout(){
       W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+'px'; cv.style.height = H+'px'; g.setTransform(dpr,0,0,dpr,0,0);
       k = Math.max(.8, Math.min(1.3, W/360)); bx = W/2; by = H*.8; pivotX = W/2; L = H*.19; sc = 1.7*k;
       stars = Array.from({length:70}, () => ({x:Math.random()*W, y:Math.random()*H*.78, r:Math.random()*1.2+.3, p:Math.random()*6.3}));
     }
-    layout(); addEventListener('resize', () => { if(state === 'aim') layout(); });
+    layout(); addEventListener('resize', () => { if(state === 'wait' || state === 'pull') layout(); });
     const swing = T => .045*Math.sin(T*1.1);
     const lanternPos = T => { const a = swing(T), d = L + 48*sc; return [pivotX + d*Math.sin(a), d*Math.cos(a)]; };
 
@@ -72,18 +71,10 @@
     }
     el.querySelector('.i-skip').onclick = () => finish(true);
 
-    function shoot(p){
-      if(state !== 'aim') return; drag = false;
-      const now = performance.now(), power = Math.max(.35, Math.min(1, p/90)), dur = .62 - .3*power;
-      const sx = bx, sy = by + p - 100*k, [tx, ty] = lanternPos(now/1000 + dur);
+    function shoot(now){
+      const dur = .335, sx = bx, sy = by + PULL_MAX - 100*k, [tx, ty] = lanternPos(now/1000 + dur);
       fly = {t0:now, dur, sx, sy, tx, ty}; state = 'fly'; el.classList.add('shot'); markDone();
     }
-    /* input: neeche kheencho aur chhodo */
-    cv.addEventListener('pointerdown', e => { if(state !== 'aim') return; drag = true; hinting = false; y0 = e.clientY; cv.setPointerCapture(e.pointerId); el.classList.add('touched'); });
-    cv.addEventListener('pointermove', e => { if(drag) pull = Math.max(0, Math.min(90, e.clientY - y0)); });
-    const release = () => { if(!drag) return; drag = false; if(pull >= 24) shoot(pull); else { pull = 0; hinting = true; } };
-    cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
-    addEventListener('keydown', e => { if(!el.isConnected || state !== 'aim') return; if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); shoot(70); } });
     function burst(cx, cy){
       for(let i=0;i<150;i++){
         const a = Math.random()*6.283, sp = 90 + Math.random()*400;
@@ -100,9 +91,11 @@
       g.setTransform(dpr,0,0,dpr,0,0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0,0,W,H);
       if(state !== 'rain'){ for(const s of stars){ g.globalAlpha = .25 + .3*Math.sin(T*1.4 + s.p); g.fillStyle = '#fff4cf'; g.beginPath(); g.arc(s.x,s.y,s.r,0,6.3); g.fill(); } g.globalAlpha = 1; }
 
-      if(state === 'aim'){
-        const p = (drag || !hinting) ? pull : 8 + 8*Math.sin(T*4.2);
+      if(state === 'wait' || state === 'pull'){
+        let p = 0;
+        if(el0 >= PULL_AT){ const u = Math.min(1, (el0 - PULL_AT)/(RELEASE_AT - PULL_AT)); p = PULL_MAX*(1 - Math.pow(1-u, 2.2)); }
         drawLantern(false, T); drawBow(p, 1, true);
+        if(el0 >= RELEASE_AT) shoot(now);
       } else if(state === 'fly'){
         const kk = Math.min(1, (now - fly.t0)/1000/fly.dur), e = kk*kk;
         const x = fly.sx + (fly.tx - fly.sx)*e, y = fly.sy + (fly.ty - fly.sy)*e;

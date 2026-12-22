@@ -123,12 +123,10 @@ body.intro-on{overflow:hidden}
 #intro{position:fixed;inset:0;z-index:95;overflow:hidden;pointer-events:none;font-family:'Amiri',serif}
 .i-bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#12403f 0%,#0b2224 60%);transition:opacity 1.4s ease;pointer-events:auto}
 #intro.open .i-bg{opacity:0;pointer-events:none}
-#iCv{position:absolute;inset:0;display:block;pointer-events:auto;touch-action:none;cursor:grab}
-#intro.shot #iCv{pointer-events:none}
+#iCv{position:absolute;inset:0;display:block;pointer-events:none}
 .i-skip{position:absolute;top:calc(.7rem + env(safe-area-inset-top));right:.8rem;z-index:5;background:none;border:0;font:inherit;font-size:1rem;color:#bfae80;cursor:pointer;padding:.4rem .6rem;pointer-events:auto;transition:opacity .4s}
 .i-top{position:absolute;top:47%;left:0;right:0;text-align:center;font-style:italic;letter-spacing:.04em;font-size:1.1rem;color:#e3d7b8;transition:opacity .5s;opacity:.9}
-.i-hint{position:absolute;bottom:calc(4.5% + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:.8rem;letter-spacing:.32em;color:#d4a64a;pointer-events:none;transition:opacity .5s}
-#intro.touched .i-top,#intro.touched .i-hint,#intro.shot .i-top,#intro.shot .i-hint,#intro.open .i-skip{opacity:0}
+#intro.shot .i-top,#intro.open .i-skip{opacity:0}
 /* QR page: picture sits inside the QR */
 body[data-page="qr"] nav{display:none}
 body[data-page="qr"]{padding-bottom:2rem}
