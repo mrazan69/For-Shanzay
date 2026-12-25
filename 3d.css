@@ -18,3 +18,16 @@
 .h3 b{position:absolute;left:25%;width:50%;height:100%;border:2px solid #d4a64a;background:radial-gradient(#fff4cf,#e0a53a 45%,rgba(140,90,20,.75));transform:rotateY(calc(var(--i)*60deg)) translateZ(calc(var(--w)*.43))}
 .h3 u{position:absolute;left:20%;width:60%;height:9%;background:linear-gradient(90deg,#6d4f1a,#f0d28a,#6d4f1a);border-radius:50%}
 @keyframes spin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+/* Home: ufuq ki roshni, chaand ka halqa, naam ki chamak */
+body[data-page="home"]::after{content:'';position:fixed;left:-20%;right:-20%;bottom:-8%;height:46%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(255,196,90,.38),rgba(255,196,90,.1) 45%,transparent 70%);animation:hz 6s ease-in-out infinite alternate}
+@keyframes hz{to{opacity:.55;transform:scale(1.06)}}
+body[data-page="home"] .moon{filter:drop-shadow(0 0 22px rgba(255,222,150,.85)) drop-shadow(0 0 60px rgba(255,200,100,.45))}
+body[data-page="home"] .pt{animation:ptg 5s ease-in-out infinite alternate}
+@keyframes ptg{from{filter:drop-shadow(0 0 6px rgba(255,200,100,.2))}to{filter:drop-shadow(0 0 24px rgba(255,214,130,.8))}}
+/* Home: bari roshan masjid aur poora naam */
+.skyline{align-items:flex-end}
+.skyline .mosque{height:min(235px,34svh);filter:drop-shadow(0 -2px 10px rgba(255,205,110,.45)) drop-shadow(0 0 40px rgba(255,190,90,.25))}
+.skyline .win{filter:drop-shadow(0 0 5px #ffd978)}
+.skyline:before{content:'';position:absolute;left:-10%;right:-10%;bottom:-6px;height:70px;background:linear-gradient(transparent,#041213 85%);z-index:2;pointer-events:none}
+.skyline:after{content:'';position:absolute;left:6%;right:6%;bottom:18%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,200,100,.22),transparent 65%);z-index:-1}
+body[data-page="home"] .name:before{content:'Alima';display:block;font-size:.4em;letter-spacing:.45em;text-indent:.45em;color:#fff1c4;margin-bottom:.2em;text-shadow:0 0 14px rgba(255,217,120,.8)}

@@ -6,7 +6,7 @@
   const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
   resize(); addEventListener('resize', resize);
   const rnd = () => ({x:(Math.random()-.5)*2, y:(Math.random()-.5)*2, z:Math.random()*.95+.05});
-  const stars = Array.from({length:160}, rnd);
+  const stars = Array.from({length:70}, rnd);
   const clamp = v => Math.max(-1, Math.min(1, v));
 
   addEventListener('pointermove', e => { tx = e.clientX/W*2-1; ty = e.clientY/H*2-1; });
@@ -35,6 +35,7 @@
     el.style.setProperty('--ang', a.toFixed(2) + 'deg');
   };
 
+  const cache = {}; const Q = s => { const n = performance.now(); if (!cache[s] || n - cache[s].t > 800) cache[s] = {t:n, l:[...document.querySelectorAll(s)]}; return cache[s].l; };
   function frame(){
     x += (tx-x)*.06; y += (ty-y)*.06;
     g.clearRect(0,0,W,H);
@@ -44,16 +45,17 @@
       g.globalAlpha = Math.min(.9, 1-s.z); g.fillStyle = '#ffe7a8';
       g.beginPath(); g.arc(px, py, Math.min(3, .5/s.z), 0, 6.3); g.fill();
     }
-    document.querySelectorAll('.pt,.name,.write,.book,.scene .mosque').forEach(el => set(el, -y*9, x*12));
-    document.querySelectorAll('.stop.on').forEach(el => set(el, -y*7, x*10));
-    document.querySelectorAll('.scene .grad').forEach(el => {
+    Q('.pt,.name,.write,.book,.scene .mosque').forEach(el => set(el, -y*9, x*12));
+    Q('.stop.on').forEach(el => set(el, -y*7, x*10));
+    Q('.scene .grad').forEach(el => {
       set(el, -y*8, x*16); el.style.setProperty('--px', x*14+'px'); el.style.setProperty('--py', y*8+'px');
     });
     // dua aur family cards scroll ke saath 3D mein ghoomte hain
-    document.querySelectorAll('.duaitem,.fam').forEach(el => {
+    Q('.duaitem,.fam').forEach(el => {
       const r = el.getBoundingClientRect(), d = clamp((r.top + r.height/2 - H/2)/(H/2));
       el.style.transform = `perspective(800px) rotateX(${-d*28}deg) rotateY(${x*8}deg) scale(${1-Math.abs(d)*.08})`;
     });
+    const sk = Q('.skyline')[0]; if (sk) sk.style.translate = (-x*16) + 'px ' + (-y*5) + 'px';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
