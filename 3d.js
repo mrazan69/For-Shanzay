@@ -77,3 +77,45 @@
     if (window.burst) burst(e.clientX, e.clientY, 26);
   });
 })();
+(function(){
+  if (document.body.dataset.page !== 'home' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wishes = ['Allah aapke ilm mein barkat de','Aap ki har dua qabool ho','Hamesha muskuraati rahein','Aap par hamein fakhar hai','Zindagi ka har safar aasan ho','Allah aap ko khushiyon se bhar de'];
+  let wi = 0;
+  document.addEventListener('click', e => {
+    const m = e.target.closest('.moon'), l = e.target.closest('.hang');
+    if (m) {
+      document.querySelectorAll('.wish').forEach(w => w.remove());
+      const w = document.createElement('div'); w.className = 'wish'; w.textContent = wishes[wi++ % wishes.length];
+      document.body.append(w); setTimeout(() => w.remove(), 4700);
+      for (let i = 0; i < 5; i++) setTimeout(() => { const s = document.createElement('div'); s.className = 'shoot';
+        s.style.left = 30 + Math.random()*70 + 'vw'; s.style.top = Math.random()*35 + 'vh'; document.body.append(s); setTimeout(() => s.remove(), 1400); }, i*180);
+      if (window.burst) burst(innerWidth*.75, innerHeight*.15, 70);
+    }
+    if (l) { l.classList.remove('swing'); void l.offsetWidth; l.classList.add('swing'); const r = l.getBoundingClientRect(); if (window.burst) burst(r.left + r.width/2, r.top + r.height*.7, 40); }
+  });
+  // jugnu
+  for (let i = 0; i < 12; i++) { const f = document.createElement('div'); f.className = 'fly';
+    f.style.cssText = `left:${Math.random()*95}vw;top:${58 + Math.random()*28}vh;--dx:${(Math.random()-.5)*90}px;--dy:${-30-Math.random()*90}px;animation-delay:${-Math.random()*8}s;animation-duration:${6+Math.random()*6}s`;
+    document.body.append(f); }
+})();
+(function(){
+  if (document.body.dataset.page !== 'safar' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bar = document.createElement('div'); bar.className = 'pbar'; document.body.append(bar);
+  const diya = document.getElementById('diya'); let last = 0;
+  const seen = new WeakSet();
+  addEventListener('scroll', () => {
+    bar.style.width = scrollY/Math.max(1, document.documentElement.scrollHeight - innerHeight)*100 + '%';
+    const n = performance.now(); if (n - last < 45 || !diya) return; last = n;
+    const r = diya.getBoundingClientRect(), s = document.createElement('div'); s.className = 'spark';
+    s.style.left = r.left + r.width/2 + 'px'; s.style.top = r.top + r.height/2 + 'px';
+    s.style.setProperty('--sx', (Math.random()-.5)*50 + 'px'); s.style.setProperty('--sy', 15 + Math.random()*35 + 'px');
+    document.body.append(s); setTimeout(() => s.remove(), 1200);
+  }, {passive:true});
+  // naya padaao aate hi chingariyan
+  const mo = new MutationObserver(ms => ms.forEach(m => {
+    const el = m.target; if (!el.classList.contains('stop') || !el.classList.contains('on') || seen.has(el)) return;
+    seen.add(el); const r = el.getBoundingClientRect(); if (window.burst) burst(r.left + r.width/2, r.top + r.height/2, 45);
+  }));
+  const hook = () => document.querySelectorAll('.stop').forEach(e => mo.observe(e, {attributes:true, attributeFilter:['class']}));
+  hook(); setTimeout(hook, 600);
+})();

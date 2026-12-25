@@ -39,3 +39,19 @@ body[data-page="home"] .name:before{content:'Alima';display:block;font-size:.4em
 body[data-page="home"] .btn{position:relative;overflow:hidden}
 body[data-page="home"] .btn:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shn 3.2s ease-in-out infinite}
 @keyframes shn{0%,55%{left:-60%}100%{left:130%}}
+/* Home: chaand par tap = dua, fanoos par tap = jhoola, jugnu */
+body[data-page="home"] .moon{pointer-events:auto;cursor:pointer}
+body[data-page="home"] .hang{pointer-events:auto;cursor:pointer;transform-origin:top center}
+.hang.swing{animation:sw 2.2s ease-out}
+@keyframes sw{0%{rotate:0deg}15%{rotate:22deg}35%{rotate:-17deg}55%{rotate:10deg}75%{rotate:-5deg}100%{rotate:0deg}}
+.wish{position:fixed;left:50%;top:65%;z-index:60;width:min(82vw,320px);translate:-50% 0;padding:1rem 1.2rem;text-align:center;font:1.25rem/1.6 'Aref Ruqaa','Amiri',serif;color:#fff1c4;background:rgba(8,34,36,.78);border:1px solid #d4a64a;border-radius:16px;box-shadow:0 0 40px rgba(255,205,110,.45),0 10px 0 rgba(125,92,30,.6);pointer-events:none;animation:wi 4.6s ease-in-out forwards}
+@keyframes wi{0%{opacity:0;transform:translateY(30px) scale(.8) rotateX(60deg)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+.fly{position:fixed;z-index:1;width:5px;height:5px;border-radius:50%;background:#fff6c0;box-shadow:0 0 10px 3px #ffe58a;pointer-events:none;animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{0%{translate:0 0;opacity:.2}50%{opacity:1}100%{translate:var(--dx) var(--dy);opacity:.3}}
+body[data-page="home"] .write,body[data-page="home"] .pt{pointer-events:none}
+/* Safar: progress, numerals, diya ki chingariyan */
+.pbar{position:fixed;left:0;top:0;height:4px;width:0;z-index:70;background:linear-gradient(90deg,#8a6522,#ffd978);box-shadow:0 0 14px #ffd978;border-radius:0 4px 4px 0}
+#stops{counter-reset:st}.stop{counter-increment:st}
+.stop:before{content:counter(st);position:absolute;right:.7rem;top:-.55rem;font:700 3.6rem/1 'Amiri',Georgia,serif;color:rgba(255,217,120,.16);pointer-events:none;text-shadow:none}
+.spark{position:fixed;z-index:5;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd978;pointer-events:none;animation:spk 1.1s ease-out forwards}
+@keyframes spk{to{translate:var(--sx) var(--sy);scale:.1;opacity:0}}
