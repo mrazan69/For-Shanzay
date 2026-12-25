@@ -31,3 +31,11 @@ body[data-page="home"] .pt{animation:ptg 5s ease-in-out infinite alternate}
 .skyline:before{content:'';position:absolute;left:-10%;right:-10%;bottom:-6px;height:70px;background:linear-gradient(transparent,#041213 85%);z-index:2;pointer-events:none}
 .skyline:after{content:'';position:absolute;left:6%;right:6%;bottom:18%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,200,100,.22),transparent 65%);z-index:-1}
 body[data-page="home"] .name:before{content:'Alima';display:block;font-size:.4em;letter-spacing:.45em;text-indent:.45em;color:#fff1c4;margin-bottom:.2em;text-shadow:0 0 14px rgba(255,217,120,.8)}
+/* Shooting stars, tap ripple, button shine */
+.shoot{position:fixed;z-index:1;width:140px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4cf);filter:drop-shadow(0 0 6px #ffd978);transform:rotate(28deg);animation:shoot 1.3s ease-out forwards}
+@keyframes shoot{from{translate:0 0;opacity:1}to{translate:-320px 170px;opacity:0}}
+.ripple{position:fixed;z-index:50;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #f0d28a;pointer-events:none;animation:rip .9s ease-out forwards}
+@keyframes rip{to{scale:7;opacity:0}}
+body[data-page="home"] .btn{position:relative;overflow:hidden}
+body[data-page="home"] .btn:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shn 3.2s ease-in-out infinite}
+@keyframes shn{0%,55%{left:-60%}100%{left:130%}}

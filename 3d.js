@@ -60,3 +60,20 @@
   }
   requestAnimationFrame(frame);
 })();
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const shoot = () => {
+    if (document.hidden) return;
+    const s = document.createElement('div'); s.className = 'shoot';
+    s.style.left = 40 + Math.random()*60 + 'vw'; s.style.top = Math.random()*30 + 'vh'; document.body.append(s);
+    setTimeout(() => s.remove(), 1400);
+  };
+  setTimeout(shoot, 2500); setInterval(() => { if (Math.random() < .7) shoot(); }, 4500);
+  // kahin bhi tap karein to sunehri lehar aur chingariyan
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a,input,.gate,.certv')) return;
+    const r = document.createElement('div'); r.className = 'ripple'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.append(r); setTimeout(() => r.remove(), 1000);
+    if (window.burst) burst(e.clientX, e.clientY, 26);
+  });
+})();
