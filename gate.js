@@ -2,7 +2,7 @@
 const GATE = {
   password: 'Crimepartner',            // chote ya bare harf chalein, spelling sahi honi chahiye
   hint: 'Full form of CP?',
-  opensAt: '2026-12-22T17:00:00',      // phone ke apne waqt ke hisab se
+  opensAt: '2026-12-27T00:00:00',      // phone ke apne waqt ke hisab se
 };
 /* =========================== */
 (function(){
@@ -42,6 +42,18 @@ const GATE = {
 .rain{position:fixed;top:-60px;z-index:320;width:22px;height:30px;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff4cf,#ffb84a 60%,#a85a18);box-shadow:0 0 18px 6px #ffd97888;pointer-events:none;animation:rn linear forwards}
 @keyframes rn{to{transform:translate(30px,115vh) rotate(25deg)}}
 `;
+  css.textContent += `.gate{overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#17575a 0%,#0a2a2d 45%,#030d0e 100%)}
+.gate>*:not(canvas){position:relative;z-index:2}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.halo{position:absolute!important;z-index:1!important;left:50%;top:38%;width:min(120vw,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #d4a64a55;box-shadow:0 0 60px #d4a64a22 inset,0 0 80px #d4a64a1a;animation:hl 18s linear infinite;pointer-events:none}
+.halo:before,.halo:after{content:'';position:absolute;inset:11%;border-radius:50%;border:1px dashed #d4a64a66}.halo:after{inset:24%;border-style:solid;border-color:#d4a64a33}
+@keyframes hl{to{rotate:360deg}}
+.gate h1{background:linear-gradient(90deg,#b8892f,#fff1c4,#b8892f);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite;text-shadow:none;font-size:1.9rem;line-height:1.35}
+@keyframes sh{to{background-position:-200% 0}}
+.cd div{background:linear-gradient(#123c3f,#082123);border-color:#d4a64acc;box-shadow:0 6px 0 #7d5c1e,0 14px 24px #0009,0 0 22px #d4a64a33;position:relative}
+.cd div:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d4a64a44}
+.cd b{font:700 1.9rem 'Amiri',Georgia,serif;color:#fff1c4;text-shadow:0 0 12px #ffd97899}
+.lock{margin-bottom:.6rem}`;
   document.head.append(css);
 
   const g = document.createElement('div'); g.className = 'gate';
@@ -52,6 +64,19 @@ const GATE = {
 <div class="sabr" id="gz">Abhi sabr kro jaldi kis baat ki ha 🙈</div>
 <div class="pw"><p>Hint:</p><div class="code" id="gc"></div><input id="gi" placeholder="Password yahan likhein" autocomplete="off"><button type="button" class="btn gold" id="gb">Taala kholo</button></div>`;
   document.body.append(g); document.body.style.overflow = 'hidden';
+
+  // gehra aasman: tairte sunehre zarray
+  const halo = document.createElement('div'); halo.className = 'halo'; g.prepend(halo);
+  const cv = document.createElement('canvas'); g.prepend(cv); const x = cv.getContext('2d');
+  let w, h; const fit = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  const P = Array.from({length:90}, () => ({x:Math.random(), y:Math.random(), z:Math.random()*.9+.1, p:Math.random()*6}));
+  (function sky(t){
+    if (!g.isConnected) return; x.clearRect(0,0,w,h);
+    for (const p of P) { p.y -= .0004*p.z; if (p.y < 0) p.y = 1;
+      const a = .35 + .65*Math.abs(Math.sin(t/900 + p.p)); x.globalAlpha = a*p.z; x.fillStyle = p.z > .7 ? '#fff4cf' : '#e0b85a';
+      x.shadowColor = '#ffd978'; x.shadowBlur = 8*p.z; x.beginPath(); x.arc(p.x*w, p.y*h, 1+2.2*p.z, 0, 7); x.fill(); }
+    requestAnimationFrame(sky);
+  })(0);
   const $ = id => g.querySelector('#' + id), lock = g.querySelector('.lock');
   g.querySelector('.lock').onclick = () => { if (!g.classList.contains('rev')) { lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake'); } };
 
