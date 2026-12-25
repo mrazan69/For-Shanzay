@@ -2,7 +2,7 @@
 const GATE = {
   password: 'Crimepartner',            // chote ya bare harf chalein, spelling sahi honi chahiye
   hint: 'Full form of CP?',
-  opensAt: '2026-12-27T17:00:00',      // phone ke apne waqt ke hisab se
+  opensAt: '2026-12-22T17:00:00',      // phone ke apne waqt ke hisab se
 };
 /* =========================== */
 (function(){
