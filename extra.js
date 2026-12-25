@@ -35,7 +35,7 @@
   if (window.startKhat) {
     if (calm) startKhat();
     else {
-      const env = make('env', '<div class="pack"><div class="letter"></div><div class="front"></div><div class="flap"></div><button type="button" class="seal">مبارک</button></div><p>Mohar ko dabao</p>');
+      const env = make('env', '<div class="pack"><div class="letter"></div><div class="front"></div><div class="frontname">Shanzay ke liye</div><div class="flap"></div><button type="button" class="seal">مبارک</button></div><p>Mohar ko dabao</p>');
       env.querySelector('.seal').onclick = () => {
         env.classList.add('open'); chime([330, 440, 554, 659]);
         setTimeout(() => env.classList.add('gone'), 2000);
@@ -80,4 +80,11 @@
       setTimeout(() => l.remove(), 6000);
     };
   });
+  /* Khat: khaas lafzon ko rang */
+  if (document.getElementById('paper')) {
+    const map = {k1:/^(shanzay|alima|sahiba)/i, k2:/^(haar|mani)/i, k3:/^(sabr|duaon|dua|ilm|allah|ameen|noor|roshni|sukoon|barkat)/i};
+    const ps = [...document.querySelectorAll('#paper p:not(.sign)')]; if (ps.length) ps[ps.length-1].classList.add('fin');
+    document.querySelectorAll('#paper p:not(.sign):not(.fin) .w').forEach(w => {
+      const t = w.textContent.trim(); for (const k in map) if (map[k].test(t)) { w.classList.add(k); break; } });
+  }
 })();

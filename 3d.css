@@ -55,3 +55,9 @@ body[data-page="home"] .write,body[data-page="home"] .pt{pointer-events:none}
 .stop:before{content:counter(st);position:absolute;right:.7rem;top:-.55rem;font:700 3.6rem/1 'Amiri',Georgia,serif;color:rgba(255,217,120,.16);pointer-events:none;text-shadow:none}
 .spark{position:fixed;z-index:5;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd978;pointer-events:none;animation:spk 1.1s ease-out forwards}
 @keyframes spk{to{translate:var(--sx) var(--sy);scale:.1;opacity:0}}
+/* Safar: card par tap = 3D ghoomna */
+body[data-page="safar"] .stop{pointer-events:auto;cursor:pointer}
+.stop.spin{animation:spin3 1.1s cubic-bezier(.3,.7,.2,1)}
+@keyframes spin3{from{rotate:0 1 0 0deg}50%{scale:1.08}to{rotate:0 1 0 360deg}}
+body[data-page="safar"] #next.on{animation:nx 1.6s ease-in-out infinite}
+@keyframes nx{50%{box-shadow:0 6px 0 #7d5c1e,0 0 40px rgba(255,210,120,.9);translate:0 -4px}}

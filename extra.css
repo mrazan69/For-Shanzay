@@ -21,3 +21,26 @@
 @keyframes toss{50%{transform:perspective(600px) translateY(-55vh) rotateY(540deg) rotateZ(25deg) scale(1.3)}100%{transform:perspective(600px) translateY(25vh) rotateY(1080deg);opacity:0}}
 .sky-diya{position:fixed;width:34px;height:44px;z-index:70;pointer-events:none;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff4cf,#ffb84a 60%,#a85a18);box-shadow:0 0 28px 10px #ffd97888;animation:fly 6s ease-in forwards}
 @keyframes fly{to{transform:translate(50px,-110vh) scale(.3);opacity:.2}}
+
+.env{background:radial-gradient(ellipse at 50% 40%,#17575a,#082123 55%,#030d0e)}
+.pack{animation:bob 4s ease-in-out infinite;box-shadow:0 40px 60px #000b,0 0 60px rgba(255,205,110,.25);border:1px solid #f0d28a88}
+@keyframes bob{50%{transform:rotateX(12deg) translateY(-10px)}}
+.seal{box-shadow:0 0 0 6px #7a153055,0 0 26px 6px #ff4d6d55,inset 0 2px 6px #ffffff55,inset 0 -4px 8px #0006;animation:sl 2s ease-in-out infinite}
+@keyframes sl{50%{box-shadow:0 0 0 12px #7a153022,0 0 44px 12px #ff4d6d88,inset 0 2px 6px #ffffff55,inset 0 -4px 8px #0006}}
+.env p{color:#f0d28a;font:1.15rem 'Aref Ruqaa','Amiri',serif;animation:tp 1.8s ease-in-out infinite}
+@keyframes tp{50%{opacity:.45}}
+.frontname{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#7a5a1c;font:700 1.1rem 'Amiri',Georgia,serif;transform:translateZ(3px);letter-spacing:.08em}
+/* Khat: rang, andaz aur chhoti chhoti cheezein */
+.paper{background:linear-gradient(90deg,transparent 14px,rgba(190,70,90,.28) 14px 15px,transparent 15px),radial-gradient(ellipse at 20% 0%,#fffaf0,#f6ecd2 70%,#efe0b8);position:relative}
+.paper:before{content:'✦';position:absolute;top:.5rem;right:.8rem;color:#c9a04a;font-size:1.1rem;opacity:.8}
+.paper:after{content:'مبارک';position:absolute;left:1.6rem;bottom:.7rem;width:74px;height:74px;display:flex;align-items:center;justify-content:center;border:3px double #9b1c3c;border-radius:50%;color:#9b1c3c;font:700 1.15rem 'Aref Ruqaa',serif;rotate:-14deg;opacity:.55;pointer-events:none;mix-blend-mode:multiply}
+.paper p:first-child .w{font:700 1.9rem 'Aref Ruqaa','Amiri',serif;color:#8a1c3a}
+.paper p:nth-child(2)::first-letter{float:left;font:700 3.2rem/.9 'Aref Ruqaa','Amiri',serif;color:#b8892f;padding:.1rem .45rem 0 0;text-shadow:2px 2px 0 #e6d3a0}
+.paper .w.k1{color:#8a1c3a;font-weight:700}
+.paper .w.k2{color:#14604a;font-weight:700}
+.paper .w.k3{color:#a06a10;font-style:italic}
+.paper .w.k1.on,.paper .w.k3.on{animation:wp .7s}
+@keyframes wp{40%{transform:scale(1.35);text-shadow:0 0 14px rgba(212,166,74,.9)}}
+.paper p.fin{text-align:center;font:700 2.1rem/1.3 'Aref Ruqaa','Amiri',serif;color:#8a1c3a;margin:1.2rem 0 .4rem}
+.paper p.fin .w{color:#8a1c3a}
+.paper .sign .w{font:1.25rem 'Aref Ruqaa','Amiri',serif;color:#14604a}

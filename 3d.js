@@ -119,3 +119,12 @@
   const hook = () => document.querySelectorAll('.stop').forEach(e => mo.observe(e, {attributes:true, attributeFilter:['class']}));
   hook(); setTimeout(hook, 600);
 })();
+(function(){
+  if (document.body.dataset.page !== 'safar') return;
+  document.addEventListener('click', e => {
+    const s = e.target.closest('.stop'); if (!s || !s.classList.contains('on')) return;
+    s.classList.remove('spin'); void s.offsetWidth; s.classList.add('spin');
+    if (window.burst) burst(e.clientX, e.clientY, 36);
+    setTimeout(() => s.classList.remove('spin'), 1200);
+  });
+})();
