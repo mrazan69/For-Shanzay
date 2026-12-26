@@ -44,3 +44,14 @@
 .paper p.fin{text-align:center;font:700 2.1rem/1.3 'Aref Ruqaa','Amiri',serif;color:#8a1c3a;margin:1.2rem 0 .4rem}
 .paper p.fin .w{color:#8a1c3a}
 .paper .sign .w{font:1.25rem 'Aref Ruqaa','Amiri',serif;color:#14604a}
+
+/* Dua: diyon ka hisaab, aakhri roshni, chamakti likhai */
+.chip{position:fixed;right:.5rem;top:calc(.5rem + env(safe-area-inset-top));z-index:60;font-size:.85rem;color:#f0d28a;background:#0b2224cc;border:1px solid #d4a64a;border-radius:99px;padding:.1rem .7rem;transition:.4s}
+.chip.full{background:#d4a64a;color:#2a1a04;box-shadow:0 0 24px #ffd978}
+.finale{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(255,217,120,.4),rgba(4,18,19,.94) 65%);animation:fin 5.2s ease-in-out forwards}
+.finale div{max-width:80vw;text-align:center;font:700 2rem/1.4 'Aref Ruqaa','Amiri',serif;color:#fff1c4;text-shadow:0 0 24px #ffd978,0 4px 0 #8a6522;animation:fp 5.2s ease-out}
+@keyframes fin{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}
+@keyframes fp{from{transform:scale(.4) rotateX(70deg)}25%{transform:none}}
+body[data-page="dua"] .ayah{text-shadow:0 0 18px rgba(255,217,120,.4)}
+body[data-page="dua"] .btn.gold{position:relative;overflow:hidden}
+body[data-page="dua"] .btn.gold:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shn 3.2s ease-in-out infinite}

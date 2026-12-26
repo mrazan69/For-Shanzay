@@ -70,16 +70,27 @@
     [scene, scene.closest('.closing')].forEach(el => el && mo.observe(el, {attributes:true, attributeFilter:['class']}));
   }
 
-  /* 5. Dua ka diya */
-  document.querySelectorAll('.duaitem').forEach(d => {
+  /* 5. Dua ka diya, aur saare diye jalne par aatishbazi */
+  const items = [...document.querySelectorAll('.duaitem')];
+  let lit = 0, chip;
+  if (items.length) { chip = document.createElement('div'); chip.className = 'chip'; chip.textContent = '0 / ' + items.length + ' diye roshan'; document.body.append(chip); }
+  items.forEach(d => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Ameen, diya jalao'; d.append(b);
     b.onclick = () => {
-      b.textContent = 'Ameen'; b.disabled = true; chime([659, 880]);
+      b.textContent = 'Ameen'; b.disabled = true; chime([659, 880]); lit++;
+      chip.textContent = lit + ' / ' + items.length + ' diye roshan'; chip.classList.toggle('full', lit === items.length);
       const r = b.getBoundingClientRect(), l = make('sky-diya');
       l.style.left = r.left + r.width/2 - 17 + 'px'; l.style.top = r.top - 20 + 'px';
       setTimeout(() => l.remove(), 6000);
+      if (lit === items.length) {
+        chime([523, 659, 784, 1047, 1319]);
+        const f = make('finale', '<div>Tumhari saari duayein qabool hon</div>');
+        [0, 500, 1100, 1800].forEach(t => setTimeout(() => window.burst && burst(innerWidth * (.2 + Math.random()*.6), innerHeight * (.25 + Math.random()*.3), 120), t));
+        setTimeout(() => f.remove(), 5200);
+      }
     };
   });
+
   /* Khat: khaas lafzon ko rang */
   if (document.getElementById('paper')) {
     const map = {k1:/^(shanzay|alima|sahiba)/i, k2:/^(haar|mani)/i, k3:/^(sabr|duaon|dua|ilm|allah|ameen|noor|roshni|sukoon|barkat)/i};
