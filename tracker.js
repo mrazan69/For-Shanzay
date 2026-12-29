@@ -6,9 +6,10 @@ const TRACK = {
 /* =========================== */
 (function(){
   const q = location.search;
-  try { if (q.includes('me')) localStorage.setItem('me', '1'); } catch(e){}
+  const dbg = /[?&]trackdebug/.test(q);
+  try { if (/[?&]me(=|&|$)/.test(q)) localStorage.setItem('me', '1'); } catch(e){}
   let mine = false; try { mine = localStorage.getItem('me') === '1'; } catch(e){}
-  const quiet = mine || location.protocol === 'file:' || /nogate|gatetest/.test(q);
+  const quiet = !dbg && (mine || location.protocol === 'file:' || /nogate|gatetest/.test(q));
   window.track = () => {};
   if (quiet) return;
 
@@ -38,7 +39,10 @@ const TRACK = {
     await ready;
     const when = new Date().toLocaleString('en-GB', {hour12:true});
     const msg = what + '\nPage: ' + page + '\nPhone: ' + phone + '\nBrowser: ' + br + '\nScreen: ' + screen.width + 'x' + screen.height + '\nWaqt: ' + when + '\nTimezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone;
-    try { fetch('https://ntfy.sh/' + TRACK.topic, {method:'POST', body:msg, headers:{Title:'Alima site', Tags:'bell'}, keepalive:true}).catch(() => {}); } catch(e){}
+    const note = t => { if (!dbg) return; const d = document.createElement('div'); d.textContent = t;
+      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:70px;z-index:9999;background:#000d;color:#9f9;padding:8px;border-radius:8px;font:12px monospace;white-space:pre-wrap'; document.body.append(d); setTimeout(() => d.remove(), 6000); };
+    try { fetch('https://ntfy.sh/' + TRACK.topic, {method:'POST', body:msg, headers:{Title:'Alima site', Tags:'bell'}, keepalive:true})
+      .then(r => note('ntfy jawab: ' + r.status + (r.ok ? ' (bhej diya)' : ' (masla)')), err => note('ntfy nahi pahuncha: ' + err)); } catch(e){ note('code error: ' + e); }
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'event/' + what, title:what, event:true}); } catch(e){}
   };
 
