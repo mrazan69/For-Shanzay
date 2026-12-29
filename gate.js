@@ -2,7 +2,7 @@
 const GATE = {
   password: 'Crimepartner',            // chote ya bare harf chalein, spelling sahi honi chahiye
   hint: 'Full form of CP?',
-  opensAt: '2026-12-27T20:00:00',      // phone ke apne waqt ke hisab se
+  opensAt: '2026-12-27T00:00:00',      // phone ke apne waqt ke hisab se
 };
 /* =========================== */
 (function(){
@@ -98,6 +98,7 @@ const GATE = {
   function open(){
     if ($('gi').value.trim().toLowerCase() !== GATE.password.toLowerCase()) { lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake'); $('gi').value = ''; $('gi').placeholder = 'Dobara koshish karein'; return; }
     try { localStorage.setItem('gate-open', '1'); } catch(e){}
+    if (window.track) track('Taala khul gaya (sahi password)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, B = (n = 120) => window.burst && burst(innerWidth/2, innerHeight/2, n);
     if (calm) { g.remove(); document.body.style.overflow = ''; return; }
     const T = (fn, ms) => setTimeout(fn, ms);
