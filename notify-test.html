@@ -1,0 +1,19 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification jaanch</title>
+<style>body{font:16px/1.6 system-ui;background:#071a1c;color:#f0d28a;padding:1rem;max-width:520px;margin:auto}button{display:block;width:100%;margin:.5rem 0;padding:.8rem;font:inherit;border-radius:10px;border:1px solid #d4a64a;background:#14383a;color:#f0d28a}pre{white-space:pre-wrap;background:#000a;padding:.7rem;border-radius:10px;color:#9f9;min-height:3rem}</style></head><body>
+<h2>Notification jaanch</h2><p>Har button dabayein aur dekhein ke phone par kaun sa notification aata hai.</p>
+<button id="a">1. Meri halat dekho</button><button id="b">2. Site ki tracker.js naya hai ya purana?</button>
+<button id="c">3. Raasta A bhejo (fetch)</button><button id="d">4. Raasta B bhejo (tasveer wala)</button><button id="e">5. Raasta C bhejo (beacon)</button>
+<button id="f">6. "Mujhe yaad rakho" wala nishan hatao</button><pre id="o">...</pre>
+<script>
+const T='alima-sz-m4q8x2vk', o=document.getElementById('o'), log=t=>o.textContent+='\n'+t, $=id=>document.getElementById(id), enc=encodeURIComponent;
+const url=m=>'https://ntfy.sh/'+T+'/publish?title='+enc('Jaanch')+'&tags=bell&message='+enc(m);
+$('a').onclick=()=>{let me='?';try{me=localStorage.getItem('me')}catch(e){me='storage band'}
+  log('me nishan: '+(me==='1'?'LAGA HUA HAI (isi phone par khabar chup rehti hai)':'nahi laga'));log('Browser: '+navigator.userAgent.slice(0,90));log('Online: '+navigator.onLine)};
+$('b').onclick=async()=>{try{const t=await (await fetch('tracker.js?x='+Date.now())).text();
+  log(t.includes('publish?title')?'tracker.js: NAYA hai (server par)':'tracker.js: PURANA hai, upload dobara karein');
+  const h=await (await fetch('index.html?x='+Date.now())).text();log('index.html mein tracker likha hai: '+/tracker\.js\?v=3/.test(h)+' (true hona chahiye)')}catch(e){log('khul nahi saka: '+e)}};
+$('c').onclick=()=>fetch(url('Raasta A (fetch)'),{mode:'no-cors'}).then(()=>log('A: bheja gaya'),e=>log('A: BAND '+e));
+$('d').onclick=()=>{const i=new Image();i.onload=i.onerror=()=>log('B: bheja gaya');i.src=url('Raasta B (tasveer)')};
+$('e').onclick=()=>log('C: '+(navigator.sendBeacon('https://ntfy.sh/'+T,'Raasta C (beacon)')?'bheja gaya':'BAND'));
+$('f').onclick=()=>{try{localStorage.removeItem('me');log('nishan hata diya')}catch(e){log('hata nahi saka')}};
+</script></body></html>
