@@ -24,7 +24,7 @@ const TRACK = {
     } catch(e){}
     if (!phone) {
       const a = ua.match(/Android[^;]*;\s*([^)]+)\)/); const i = ua.match(/iPhone|iPad/); const os = ua.match(/OS (\d+[_\d]*)/);
-      phone = a ? a[1].replace(/ Build.*/, '') : i ? i[0] + (os ? ' (iOS ' + os[1].replace(/_/g, '.') + ')' : '') : 'pata nahi';
+      phone = a ? (a[1].replace(/ Build.*/, '').trim() === 'K' ? 'Android (model browser ne chhupa diya)' : a[1].replace(/ Build.*/, '')) : i ? i[0] + (os ? ' (iOS ' + os[1].replace(/_/g, '.') + ')' : '') : 'pata nahi';
     }
   })();
   const br = /Instagram/.test(ua) ? 'Instagram' : /FBAN|FBAV/.test(ua) ? 'Facebook' : /WhatsApp/.test(ua) ? 'WhatsApp' : /SamsungBrowser/.test(ua) ? 'Samsung Browser' : /Firefox/.test(ua) ? 'Firefox' : /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Browser';
@@ -36,7 +36,8 @@ const TRACK = {
   const lastAt = {};
   window.track = async function(what){
     const n = Date.now(); if (lastAt[what] && n - lastAt[what] < 2500) return; lastAt[what] = n;
-    await ready;
+    await Promise.race([ready, new Promise(r => setTimeout(r, 1500))]);
+    if (!phone) phone = (ua.match(/Android [\d.]+/) || ua.match(/iPhone|iPad/) || ['pata nahi'])[0] + ' (model nahi mila)';
     const when = new Date().toLocaleString('en-GB', {hour12:true});
     const msg = what + '\nPage: ' + page + '\nPhone: ' + phone + '\nBrowser: ' + br + '\nScreen: ' + screen.width + 'x' + screen.height + '\nWaqt: ' + when + '\nTimezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone;
     const note = t => { if (!dbg) return; const d = document.createElement('div'); d.textContent = t;
