@@ -41,9 +41,11 @@ const TRACK = {
     const msg = what + '\nPage: ' + page + '\nPhone: ' + phone + '\nBrowser: ' + br + '\nScreen: ' + screen.width + 'x' + screen.height + '\nWaqt: ' + when + '\nTimezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone;
     const note = t => { if (!dbg) return; const d = document.createElement('div'); d.textContent = t;
       d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:70px;z-index:9999;background:#000d;color:#9f9;padding:8px;border-radius:8px;font:12px monospace;white-space:pre-wrap'; document.body.append(d); setTimeout(() => d.remove(), 6000); };
-    try { fetch('https://ntfy.sh/' + TRACK.topic, {method:'POST', body:msg, headers:{Title:'Alima site', Tags:'bell'}, keepalive:true})
-      .then(r => note('ntfy jawab: ' + r.status + (r.ok ? ' (bhej diya)' : ' (masla)')), err => note('ntfy nahi pahuncha: ' + err)); } catch(e){ note('code error: ' + e); }
-    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'event/' + what, title:what, event:true}); } catch(e){}
+    // seedha GET link (jaise browser mein kholna), is mein browser ki "ijazat" wali rukawat nahi aati
+    const url = 'https://ntfy.sh/' + TRACK.topic + '/publish?title=' + encodeURIComponent('Alima site') + '&tags=bell&message=' + encodeURIComponent(msg);
+    try { fetch(url, {mode:'no-cors', keepalive:true}).then(() => note('ntfy ko bhej diya (jawab nahi dekh sakte)'), err => {
+        note('fetch nahi chala, doosra tareeqa: ' + err); new Image().src = url; }); }
+    catch(e){ note('code error: ' + e); new Image().src = url; }
   };
 
   track('Site khuli');
